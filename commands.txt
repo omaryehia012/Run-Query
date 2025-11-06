@@ -1,0 +1,38 @@
+
+=========================== jms =========================
+=========================================================
+docker build -t jamjoom-fastapi .
+docker tag jamjoom-fastapi us-central1-docker.pkg.dev/jms-ai/jamjoom-fastapi-repo/jamjoom-answers-fastapi
+docker push us-central1-docker.pkg.dev/jms-ai/jamjoom-fastapi-repo/jamjoom-answers-fastapi
+gcloud run deploy gcr-jamjoom-answers-fastapi `
+  --image=us-central1-docker.pkg.dev/jms-ai/jamjoom-fastapi-repo/jamjoom-answers-fastapi `
+  --port=8080 `
+  --allow-unauthenticated `
+  --region=us-central1 `
+  --platform=managed `
+  --project=jms-ai
+
+=======================tamer-group-bi========================
+=============================================================  
+##  Local Steps Check
+gcloud auth application-default login
+
+docker build -t jamjoom-fastapi .
+docker run -p 8080:8080 `
+  -e GOOGLE_APPLICATION_CREDENTIALS=/secrets/adc.json `
+  -v $env:APPDATA\gcloud\application_default_credentials.json:/secrets/adc.json `
+  jamjoom-fastapi
+
+## API Key
+Username: admin
+Password : nedhTD446Y5x@@
+
+
+## Deploy on GCP
+docker build -t jamjoom-fastapi .
+docker tag jamjoom-fastapi europe-west6-docker.pkg.dev/tamer-group-bi/jamjoom-fastapi-repo/jamjoom-answers-fastapi
+docker push europe-west6-docker.pkg.dev/tamer-group-bi/jamjoom-fastapi-repo/jamjoom-answers-fastapi
+gcloud run deploy gcr-jamjoom-answers-fastapi --image=europe-west6-docker.pkg.dev/tamer-group-bi/jamjoom-fastapi-repo/jamjoom-answers-fastapi --port=8080 --allow-unauthenticated --region=europe-west6 --platform=managed --project=tamer-group-bi
+
+
+
