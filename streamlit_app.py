@@ -120,12 +120,6 @@ st.markdown("### 📝 Query Input")
 
 if query_type == "OTBI":
     st.info("💡 **OTBI Query**: Use standard SQL syntax for Oracle Transactional Business Intelligence")
-    example_query = """SELECT 
-    "General Ledger - Journals Real Time"."Ledger Name" AS "Ledger Name",
-    "General Ledger - Journals Real Time"."Journal Date" AS "Journal Date",
-    "General Ledger - Journals Real Time"."Journal Line Net Amount" AS "Journal Line Net Amount"
-FROM "General Ledger - Journals Real Time"
-WHERE "General Ledger - Journals Real Time"."Journal Date" >= DATE '2024-01-01'"""
 else:
     st.info("💡 **Fusion SOAP Query**: Use PL-SQL syntax for your custom report")
     example_query = """SELECT 
