@@ -120,6 +120,7 @@ st.markdown("### 📝 Query Input")
 
 if query_type == "OTBI":
     st.info("💡 **OTBI Query**: Use standard SQL syntax for Oracle Transactional Business Intelligence")
+    example_query = """ """
 else:
     st.info("💡 **Fusion SOAP Query**: Use PL-SQL syntax for your custom report")
     example_query = """SELECT 
